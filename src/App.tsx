@@ -143,9 +143,9 @@ export default function App() {
                   {t.heroBtn}
                 </a>
                 <a
-                  href={withBase("curriculo.pdf")}
+                  href="https://drive.google.com/file/d/1hAEAHXGLd6PQLyIqG-cQIqqsUjS3ewOa/view?usp=sharing"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="pill-btn-outline"
                 >
                   {t.heroBtnSec}
