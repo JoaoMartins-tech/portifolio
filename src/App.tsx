@@ -11,6 +11,10 @@ import { Language, Theme } from "./types";
 
 type QualTabKey = keyof typeof QUALIFICATIONS;
 
+// Resolve caminhos de arquivos na pasta public/ tanto local quanto no GitHub Pages
+const withBase = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 export default function App() {
   const [theme, setTheme] = useState<Theme>(() => {
     return (localStorage.getItem("theme") as Theme) || "dark";
@@ -46,7 +50,7 @@ export default function App() {
         <div className="container">
           <nav>
             <a href="#" className="brand">
-              <img src="/favicon.png" alt="Logo João Martins" />
+              <img src={withBase("favicon.png")} alt="Logo João Martins" />
               JoaoMartins-tech
             </a>
 
@@ -139,7 +143,7 @@ export default function App() {
                   {t.heroBtn}
                 </a>
                 <a
-                  href="/curriculo.pdf"
+                  href={withBase("curriculo.pdf")}
                   target="_blank"
                   rel="noreferrer"
                   className="pill-btn-outline"
@@ -152,7 +156,7 @@ export default function App() {
             <div className="hero-photo-wrap">
               <div className="hero-photo-backdrop" />
               <div className="hero-photo-frame">
-                <img src="/joao-hero.jpg" alt="João Martins" />
+                <img src={withBase("joao-hero.jpg")} alt="João Martins" />
               </div>
             </div>
           </div>
@@ -161,16 +165,16 @@ export default function App() {
         <section id="sobre" className="section-band alt about-section">
           <div className="container">
             <div className="section-header">
-            <div>
-            <div className="section-tag about-tag">— {t.aboutTag}</div>
-            <h2 className="section-title about-serif">{t.aboutTitle}</h2>
-        </div>
-            <ColorWaveText
-            text={t.aboutHint}
-            theme={theme}
-            as="p"
-            className="section-hint"
-            />
+              <div>
+                <div className="section-tag about-tag">— {t.aboutTag}</div>
+                <h2 className="section-title about-serif">{t.aboutTitle}</h2>
+              </div>
+              <ColorWaveText
+                text={t.aboutHint}
+                theme={theme}
+                as="p"
+                className="section-hint"
+              />
             </div>
 
             <div className="tab-row">
@@ -208,16 +212,16 @@ export default function App() {
         <section id="projetos" className="section-band">
           <div className="container">
             <div className="section-header">
-            <div>
+              <div>
                 <div className="section-tag">{t.projectsTag}</div>
                 <h2 className="section-title">{t.projectsTitle}</h2>
-            </div>
-            <ColorWaveText
+              </div>
+              <ColorWaveText
                 text={t.projectsHint}
                 theme={theme}
                 as="p"
                 className="section-hint"
-            />
+              />
             </div>
 
             <div className="carousel-track">
@@ -259,7 +263,10 @@ export default function App() {
 
               <div className="project-visual">
                 {currentProject.image ? (
-                  <img src={currentProject.image} alt={currentProject.title} />
+                  <img
+                    src={withBase(currentProject.image)}
+                    alt={currentProject.title}
+                  />
                 ) : (
                   <span>
                     Espaço reservado para foto ou diagrama de{" "}
@@ -274,16 +281,16 @@ export default function App() {
         <section id="qualificacoes" className="section-band alt">
           <div className="container">
             <div className="section-header">
-            <div>
+              <div>
                 <div className="section-tag">{t.qualTag}</div>
                 <h2 className="section-title">{t.qualTitle}</h2>
-            </div>
-            <ColorWaveText
+              </div>
+              <ColorWaveText
                 text={t.qualHint}
                 theme={theme}
                 as="p"
                 className="section-hint"
-            />
+              />
             </div>
 
             <div className="tab-row">
@@ -322,16 +329,16 @@ export default function App() {
         <section id="recomendacoes" className="section-band">
           <div className="container">
             <div className="section-header">
-            <div>
+              <div>
                 <div className="section-tag">{t.testTag}</div>
                 <h2 className="section-title">{t.testTitle}</h2>
-            </div>
-            <ColorWaveText
+              </div>
+              <ColorWaveText
                 text={t.testHint}
                 theme={theme}
                 as="p"
                 className="section-hint"
-            />
+              />
             </div>
 
             <div className="tab-row">
